@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Authenticating...</title>
+  <script type="module">
+    import { qlikHostConfig } from './config/qlik.config.js';
+
+    // Dedicated oauth-callback handler — only needs data-host
+    const s = document.createElement('script');
+    s.crossOrigin = 'anonymous';
+    s.type = 'application/javascript';
+    s.dataset.host = qlikHostConfig.host;
+    s.src = 'https://cdn.jsdelivr.net/npm/@qlik/api@2/oauth-callback.iife.js';
+    document.head.appendChild(s);
+
+    // Fallback: redirect back to main page if library doesn't do it automatically
+    setTimeout(() => {
+      try {
+        const lastPage = localStorage.getItem('qlik-last-page');
+        window.location.replace(lastPage || '/');
+      } catch (_) {
+        window.location.replace('/');
+      }
+    }, 5000);
+  </script>
+</head>
+<body></body>
+</html>

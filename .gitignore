@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local config with real credentials — keep config/qlik.config.js (placeholder) tracked
+config/dt.qlik.config.js
+
+# Environment files
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
